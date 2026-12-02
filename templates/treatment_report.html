@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Treatment Progress Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+@media print {
+
+    @page {
+        size: A4 landscape;
+        margin: 5mm;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        background: white !important;
+        color: black !important;
+        font-size: 8px !important;
+        line-height: 1.2 !important;
+    }
+
+    .container {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .action-links {
+        display: none !important;
+    }
+
+    .page-header {
+        margin-bottom: 8px !important;
+    }
+
+    h1 {
+        font-size: 18px !important;
+        margin: 0 0 4px !important;
+    }
+
+    h2 {
+        font-size: 13px !important;
+        margin: 5px 0 !important;
+    }
+
+    .section-card,
+    .table-wrapper {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .executive-summary {
+        margin-bottom: 8px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .executive-summary p {
+        font-size: 8px !important;
+        margin: 3px 0 !important;
+    }
+
+    .executive-summary .stats-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        margin: 6px 0 !important;
+        width: 100% !important;
+    }
+
+    .executive-summary .stat-card {
+        min-width: 0 !important;
+        padding: 6px !important;
+        margin: 0 !important;
+        border: 1px solid #999 !important;
+        border-radius: 3px !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
+
+    .executive-summary .stat-card h3 {
+        font-size: 9px !important;
+        margin: 0 0 3px !important;
+    }
+
+    .executive-summary .stat-card p {
+        font-size: 17px !important;
+        font-weight: bold !important;
+        margin: 0 !important;
+    }
+
+    table {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        table-layout: fixed !important;
+        border-collapse: collapse !important;
+        border: 1px solid #777 !important;
+        outline: none !important;
+        font-size: 7px !important;
+        line-height: 1.2 !important;
+    }
+
+    th,
+    td {
+        padding: 3px !important;
+        border: 1px solid #999 !important;
+        box-sizing: border-box !important;
+        color: black !important;
+        vertical-align: top !important;
+        overflow-wrap: anywhere !important;
+        word-break: normal !important;
+    }
+
+    th:nth-child(1), td:nth-child(1) { width: 5%; }
+    th:nth-child(2), td:nth-child(2) { width: 8%; }
+    th:nth-child(3), td:nth-child(3) { width: 8%; }
+    th:nth-child(4), td:nth-child(4) { width: 12%; }
+    th:nth-child(5), td:nth-child(5) { width: 6%; }
+    th:nth-child(6), td:nth-child(6) { width: 17%; }
+    th:nth-child(7), td:nth-child(7) { width: 6%; }
+    th:nth-child(8), td:nth-child(8) { width: 9%; }
+    th:nth-child(9), td:nth-child(9) { width: 18%; }
+    th:nth-child(10), td:nth-child(10) { width: 11%; }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    th {
+        background: #e5e7eb !important;
+        color: black !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}
+</style>
+
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="page-header">
+            <h1>Risk Treatment Progress Report</h1>
+            <p>Consolidated overview of cybersecurity risk treatment activities</p>
+        </div>
+
+
+<div class="action-links">
+
+    <a href="{{ url_for('risk_register') }}">Back to Risk Register</a>
+
+    <form method="GET" action="{{ url_for('treatment_report') }}">
+        <label for="sort">Sort Risk Records:</label>
+
+        <select name="sort" id="sort" onchange="this.form.submit()">
+            <option value="newest" {% if sort_order == 'newest' %}selected{% endif %}>
+                Newest First (Descending)
+            </option>
+
+            <option value="oldest" {% if sort_order == 'oldest' %}selected{% endif %}>
+                Oldest First (Ascending)
+            </option>
+        </select>
+    </form>
+
+    <button onclick="window.print()">Print Report</button>
+
+</div>
+
+
+<!-- EXECUTIVE RISK TREATMENT SUMMARY -->
+<div class="section-card executive-summary">
+
+    <h2>Executive Risk Treatment Summary</h2>
+
+    <p>
+        Overview of cybersecurity risk treatment activities
+        recorded in the assessment database.
+    </p>
+
+    <div class="stats-grid treatment-stats">
+
+        <div class="stat-card">
+            <h3>Total Risks</h3>
+            <p>{{ total_treatments }}</p>
+        </div>
+
+        <div class="stat-card stat-pending-treatments">
+            <h3>Pending</h3>
+            <p>{{ pending_treatments }}</p>
+        </div>
+
+        <div class="stat-card stat-progress-treatments">
+            <h3>In Progress</h3>
+            <p>{{ in_progress_treatments }}</p>
+        </div>
+
+        <div class="stat-card stat-completed-treatments">
+            <h3>Completed</h3>
+            <p>{{ completed_treatments }}</p>
+        </div>
+
+    </div>
+
+</div>
+<!-- END EXECUTIVE RISK TREATMENT SUMMARY -->
+
+        <div class="section-card">
+            <h2>Treatment Records</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Risk ID</th>
+                            <th>Asset</th>
+                            <th>Environment</th>
+                            <th>Threat Scenario</th>
+                            <th>Priority</th>
+                            <th>Treatment Action</th>
+                            <th>Risk Status</th>
+                            <th>Treatment Status</th>
+                            <th>Treatment Notes</th>
+                            <th>Completion Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for treatment in treatments %}
+                        <tr>
+                            <td>{{ treatment["id"] }}</td>
+                            <td>{{ treatment["asset_name"] }}</td>
+                            <td>{{ treatment["environment"] }}</td>
+                            <td>{{ treatment["threat_scenario"] }}</td>
+                            <td>{{ treatment["priority"] }}</td>
+                            <td>{{ treatment["treatment_action"] }}</td>
+                            <td>{{ treatment["status"] }}</td>
+                            <td>{{ treatment["treatment_status"] }}</td>
+                            <td>{{ treatment["treatment_notes"] or "No notes recorded" }}</td>
+                            <td class="completion-date">
+    {% if treatment["treatment_completed_at"] %}
+        {{ treatment["treatment_completed_at"][:10] }}<br>
+        {{ treatment["treatment_completed_at"][11:19] }}
+    {% else %}
+        Not completed
+    {% endif %}
+</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="10">No risk treatment records available.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

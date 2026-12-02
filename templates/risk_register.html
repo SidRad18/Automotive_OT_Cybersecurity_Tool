@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Risk Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+
+        <div class="page-header">
+    <h1>Automotive & OT Cybersecurity Risk Register</h1>
+
+    <p>Review identified cybersecurity risks and their priorities.</p>
+</div>
+
+
+<!-- RISK REGISTER SEARCH AND FILTERS -->
+<div class="section-card">
+    <h2>Search and Filter Risks</h2>
+
+    <form method="GET" action="{{ url_for('risk_register') }}">
+
+        <label for="search">Search by Risk ID, Asset or Threat:</label>
+        <input
+            type="text"
+            id="search"
+            name="search"
+            placeholder="Enter risk ID, asset name or threat..."
+            value="{{ search_query }}"
+        >
+
+        <label for="priority">Filter by Priority:</label>
+        <select id="priority" name="priority">
+            <option value="">All Priorities</option>
+            <option value="Critical" {% if selected_priority == 'Critical' %}selected{% endif %}>Critical</option>
+            <option value="High" {% if selected_priority == 'High' %}selected{% endif %}>High</option>
+            <option value="Medium" {% if selected_priority == 'Medium' %}selected{% endif %}>Medium</option>
+            <option value="Low" {% if selected_priority == 'Low' %}selected{% endif %}>Low</option>
+        </select>
+
+        <label for="treatment_status">Filter by Treatment Status:</label>
+        <select id="treatment_status" name="treatment_status">
+            <option value="">All Treatment Statuses</option>
+            <option value="Pending" {% if selected_treatment_status == 'Pending' %}selected{% endif %}>Pending</option>
+            <option value="In Progress" {% if selected_treatment_status == 'In Progress' %}selected{% endif %}>In Progress</option>
+            <option value="Completed" {% if selected_treatment_status == 'Completed' %}selected{% endif %}>Completed</option>
+        </select>
+
+        <button type="submit">Apply Filters</button>
+        <a href="{{ url_for('risk_register') }}">Clear Filters</a>
+
+    </form>
+</div>
+<!-- END RISK REGISTER SEARCH AND FILTERS -->
+
+    
+{% if risks %}
+    <div class="table-wrapper">
+        <table border="1" cellpadding="8" cellspacing="0">
+            <thead>
+                <tr>
+                    <th>Risk ID</th>
+                    <th>Asset</th>
+                    <th>Environment</th>
+                    <th>Threat Scenario</th>
+                    <th>Likelihood</th>
+                    <th>Impact</th>
+                    <th>Risk Score</th>
+                    <th>Priority</th>
+                    <th>Treatment Action</th>
+                    <th>Status</th>
+                    <th>Treatment Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for risk in risks %}
+                <tr>
+                    <td>{{ risk["id"] }}</td>
+                    <td>{{ risk["asset_name"] }}</td>
+                    <td>{{ risk["environment"] }}</td>
+                    <td>{{ risk["threat_scenario"] }}</td>
+                    <td>{{ risk["likelihood"] }}</td>
+                    <td>{{ risk["impact"] }}</td>
+                    <td>{{ risk["risk_score"] }}/25</td>
+                    <td class="priority-{{ risk['priority']|lower }}">
+                        {{ risk["priority"] }}
+                    </td>
+                    <td>{{ risk["treatment_action"] or "-" }}</td>
+                    <td>{{ risk["status"] }}</td>
+                    <td class="treatment-{{ risk['treatment_status']|lower|replace(' ', '-') }}">
+                        {{ risk["treatment_status"] }}
+                    </td>
+                    <td>
+                        <a href="{{ url_for('update_treatment', risk_id=risk['id']) }}">
+                            Update Treatment
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+{% else %}
+
+    {% if search_query or selected_priority or selected_treatment_status %}
+        <p class="no-results-message">
+            No risks found matching your search or selected filters.
+            Please try different search terms or filter options.
+        </p>
+    {% else %}
+        <p>No risk assessments have been recorded yet.</p>
+    {% endif %}
+
+{% endif %}
+
+
+
+<div class="action-links">
+    <a href="{{ url_for('risk_assessment') }}">+ Add Risk Assessment</a>
+    <a href="{{ url_for('home') }}">Back to Asset Inventory</a>
+</div>
+
+</body>
+</html>

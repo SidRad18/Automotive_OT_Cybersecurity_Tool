@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automotive & OT Cybersecurity Risk Assessment Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+
+<div class="page-header">
+    <h1>Automotive & OT Cybersecurity Risk Assessment Tool</h1>
+
+    <p>
+        An integrated prototype for assessing and managing cybersecurity
+        risks across automotive and Operational Technology environments.
+    </p>
+</div>
+
+<!-- MAIN NAVIGATION BAR -->
+
+<nav class="main-nav">
+    <a href="{{ url_for('home') }}">Asset Inventory</a>
+    <a href="{{ url_for('risk_assessment') }}">Risk Assessment</a>
+    <a href="{{ url_for('risk_register') }}">Risk Register</a>
+    <a href="{{ url_for('treatment_report') }}">Treatment Report</a>
+</nav>
+<!-- DASHBOARD STATISTICS -->
+
+<div class="stats-grid">
+
+    <div class="stat-card stat-assets">
+        <h3>Total Assets</h3>
+        <p>{{ total_assets }}</p>
+    </div>
+
+    <div class="stat-card stat-total-risks">
+        <h3>Total Risks</h3>
+        <p>{{ total_risks }}</p>
+    </div>
+
+    <div class="stat-card stat-high-risks">
+        <h3>High Risks</h3>
+        <p>{{ high_risks }}</p>
+    </div>
+
+    <div class="stat-card stat-medium-risks">
+        <h3>Medium Risks</h3>
+        <p>{{ medium_risks }}</p>
+    </div>
+
+    <div class="stat-card stat-low-risks">
+        <h3>Low Risks</h3>
+        <p>{{ low_risks }}</p>
+    </div>
+
+    <div class="stat-card stat-open-risks">
+        <h3>Open Risks</h3>
+        <p>{{ open_risks }}</p>
+    </div>
+
+</div>
+
+<!-- RISK OVERVIEW SECTION -->
+
+<div class="section-card risk-overview">
+
+    <h2>Risk Overview</h2>
+    <p>Distribution of identified cybersecurity risks by priority.</p>
+
+    <div class="risk-summary">
+
+        <div class="risk-item">
+            <h3>High Risks</h3>
+            <p>{{ high_risks }}</p>
+            <div class="risk-bar">
+                <div class="risk-fill high-fill"
+                     style="width: {{ (high_risks / total_risks * 100) if total_risks > 0 else 0 }}%;">
+                </div>
+            </div>
+        </div>
+
+        <div class="risk-item">
+            <h3>Medium Risks</h3>
+            <p>{{ medium_risks }}</p>
+            <div class="risk-bar">
+                <div class="risk-fill medium-fill"
+                     style="width: {{ (medium_risks / total_risks * 100) if total_risks > 0 else 0 }}%;">
+                </div>
+            </div>
+        </div>
+
+        <div class="risk-item">
+            <h3>Low Risks</h3>
+            <p>{{ low_risks }}</p>
+            <div class="risk-bar">
+                <div class="risk-fill low-fill"
+                     style="width: {{ (low_risks / total_risks * 100) if total_risks > 0 else 0 }}%;">
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+    <hr>
+
+<div class="section-card">
+
+    <h2>Asset Inventory</h2>
+
+    <p>Register an automotive or OT asset for assessment.</p>
+
+    <form action="{{ url_for('add_asset') }}" method="POST">
+        <label for="asset_name">Asset Name:</label><br>
+        <input type="text" id="asset_name" name="asset_name"
+               placeholder="e.g. CAN Gateway"><br><br>
+
+        <label for="asset_type">Asset Type:</label><br>
+        <select id="asset_type" name="asset_type">
+            <option value="ECU">Electronic Control Unit (ECU)</option>
+            <option value="CAN Gateway">CAN Gateway</option>
+            <option value="PLC">Programmable Logic Controller (PLC)</option>
+            <option value="HMI">Human-Machine Interface (HMI)</option>
+            <option value="SCADA Server">SCADA Server</option>
+            <option value="Other">Other</option>
+        </select><br><br>
+
+        <label for="environment">Environment:</label><br>
+        <select id="environment" name="environment">
+            <option value="Automotive">Automotive</option>
+            <option value="OT">Operational Technology (OT)</option>
+        </select><br><br>
+
+        <label for="description">Description:</label><br>
+        <textarea id="description" name="description"
+                  placeholder="Describe the asset's purpose"></textarea><br><br>
+
+        <button type="submit">Register Asset</button>
+    </form>
+
+    <hr>
+
+    <h2>Registered Assets</h2>
+    <form method="GET" action="{{ url_for('home') }}">
+    <label for="sort">Sort Assets:</label>
+
+    <select name="sort" id="sort" onchange="this.form.submit()">
+        <option value="newest" {% if sort_order == 'newest' %}selected{% endif %}>
+            Newest First
+        </option>
+
+        <option value="oldest" {% if sort_order == 'oldest' %}selected{% endif %}>
+            Oldest First
+        </option>
+    </select>
+</form>
+
+<br>
+
+    {% if assets %}
+        <table border="1" cellpadding="8" cellspacing="0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Asset Name</th>
+                    <th>Asset Type</th>
+                    <th>Environment</th>
+                    <th>Description</th>
+                    <th>Date Added</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for asset in assets %}
+                    <tr>
+                        <td>{{ asset["id"] }}</td>
+                        <td>{{ asset["asset_name"] }}</td>
+                        <td>{{ asset["asset_type"] }}</td>
+                        <td>{{ asset["environment"] }}</td>
+                        <td>{{ asset["description"] or "-" }}</td>
+                        <td>{{ asset["created_at"] }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No assets registered yet.</p>
+    {% endif %}
+        </div>
+
+    <!-- RISK TREATMENT SUMMARY -->
+
+<div class="section-card treatment-overview">
+
+    <h2>Risk Treatment Summary</h2>
+
+    <p>Monitor the progress of cybersecurity risk treatment activities.</p>
+
+    <div class="stats-grid treatment-stats">
+
+        <div class="stat-card stat-pending-treatments">
+            <h3>Pending Treatments</h3>
+            <p>{{ pending_treatments }}</p>
+        </div>
+
+        <div class="stat-card stat-progress-treatments">
+            <h3>In Progress Treatments</h3>
+            <p>{{ in_progress_treatments }}</p>
+        </div>
+
+        <div class="stat-card stat-completed-treatments">
+            <h3>Completed Treatments</h3>
+            <p>{{ completed_treatments }}</p>
+        </div>
+
+    </div>
+
+</div>
+</body>
+</html>

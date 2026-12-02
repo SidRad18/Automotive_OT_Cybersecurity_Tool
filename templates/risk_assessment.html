@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Risk Assessment</title>
+</head>
+<body>
+    <h1>Cybersecurity Risk Assessment</h1>
+
+    <p>Assess a potential threat affecting an automotive or OT asset.</p>
+
+    <form action="{{ url_for('save_risk') }}" method="POST">
+        <label for="asset_id">Select Asset:</label><br>
+        <select id="asset_id" name="asset_id" required>
+            <option value="">Choose an asset</option>
+            {% for asset in assets %}
+                <option value="{{ asset['id'] }}">
+                    {{ asset['asset_name'] }} — {{ asset['environment'] }}
+                </option>
+            {% endfor %}
+        </select><br><br>
+
+        <label for="threat_scenario">Threat Scenario:</label><br>
+        <textarea id="threat_scenario" name="threat_scenario"
+                  placeholder="Describe a potential cybersecurity threat"
+                  required></textarea><br><br>
+
+        <label for="likelihood">Likelihood (1–5):</label><br>
+        <select id="likelihood" name="likelihood" required>
+            <option value="1">1 — Very Low</option>
+            <option value="2">2 — Low</option>
+            <option value="3" selected>3 — Medium</option>
+            <option value="4">4 — High</option>
+            <option value="5">5 — Very High</option>
+        </select><br><br>
+
+        <label for="impact">Impact (1–5):</label><br>
+        <select id="impact" name="impact" required>
+            <option value="1">1 — Very Low</option>
+            <option value="2">2 — Low</option>
+            <option value="3" selected>3 — Medium</option>
+            <option value="4">4 — High</option>
+            <option value="5">5 — Very High</option>
+        </select><br><br>
+
+        <label for="treatment_action">Proposed Treatment Action:</label><br>
+        <textarea id="treatment_action" name="treatment_action"
+                  placeholder="Describe a possible risk-reduction action"></textarea><br><br>
+
+        <button type="submit">Calculate and Save Risk</button>
+    </form>
+
+    <p><a href="{{ url_for('home') }}">Back to Asset Inventory</a></p>
+</body>
+</html>

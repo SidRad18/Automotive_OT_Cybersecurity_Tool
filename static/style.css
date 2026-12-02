@@ -1,0 +1,433 @@
+
+/* =================================
+   AUTOMOTIVE & OT CYBERSECURITY TOOL
+   Global Styles
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f3f6fb;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: #142b4a;
+}
+
+a {
+    text-decoration: none;
+    color: #2563eb;
+}
+
+a:hover {
+    color: #1d4ed8;
+}
+
+
+/* =================================
+   RISK REGISTER STYLING
+================================= */
+
+.container {
+    max-width: 1600px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+.page-header {
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #64748b;
+}
+
+.table-wrapper {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    overflow-x: auto;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1100px;
+}
+
+th {
+    background-color: #142b4a;
+    color: #ffffff;
+    text-align: left;
+    padding: 15px;
+    font-size: 13px;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+    vertical-align: top;
+}
+
+tr:hover td {
+    background-color: #f8fafc;
+}
+
+.priority-high {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.priority-medium {
+    color: #d97706;
+    font-weight: bold;
+}
+
+.priority-low {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+.action-links {
+    margin-top: 25px;
+    display: flex;
+    gap: 15px;
+}
+
+.action-links a {
+    background: #142b4a;
+    color: #ffffff;
+    padding: 11px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.action-links a:hover {
+    background: #2563eb;
+}
+/* Responsive Risk Register */
+
+@media (max-width: 768px) {
+    .container {
+        padding: 12px;
+        margin: 10px auto;
+    }
+
+    .page-header h1 {
+        font-size: 24px;
+    }
+
+    .table-wrapper {
+        padding: 10px;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 1100px;
+    }
+
+    .action-links {
+        flex-direction: column;
+    }
+}
+
+/* =================================
+   ASSET INVENTORY DASHBOARD
+================================= */
+
+.section-card {
+    background: #ffffff;
+    padding: 28px;
+    margin-top: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.section-card h2 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.section-card p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+/* =================================
+   ASSET REGISTRATION FORM
+================================= */
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: #ffffff;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+label {
+    font-weight: 600;
+    color: #334155;
+}
+
+button {
+    background-color: #142b4a;
+    color: #ffffff;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+button:hover {
+    background-color: #2563eb;
+}
+
+/* =================================
+   REGISTERED ASSETS TABLE
+================================= */
+
+.section-card table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #ffffff;
+}
+
+.section-card th {
+    background-color: #142b4a;
+    color: #ffffff;
+    padding: 14px;
+    text-align: left;
+}
+
+.section-card td {
+    padding: 13px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+    vertical-align: top;
+}
+
+.section-card tr:hover td {
+    background-color: #f8fafc;
+}
+
+/* =================================
+   DASHBOARD STATISTICS CARDS
+================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.stat-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border-left: 5px solid #2563eb;
+}
+
+.stat-card h3 {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.stat-card p {
+    font-size: 32px;
+    font-weight: bold;
+    color: #142b4a;
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =================================
+   DASHBOARD STATISTICS COLORS
+================================= */
+
+.stat-assets {
+    border-left-color: #2563eb;
+}
+
+.stat-total-risks {
+    border-left-color: #142b4a;
+}
+
+.stat-high-risks {
+    border-left-color: #dc2626;
+}
+
+.stat-medium-risks {
+    border-left-color: #d97706;
+}
+
+.stat-open-risks {
+    border-left-color: #7c3aed;
+}
+
+.stat-low-risks {
+    border-left-color: #16a34a;
+}
+/* MAIN NAVIGATION BAR */
+
+.main-nav {
+    display: flex;
+    gap: 15px;
+    margin: 25px 0;
+    padding: 15px 20px;
+    background-color: #142b4a;
+    border-radius: 10px;
+}
+
+.main-nav a {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+}
+
+.main-nav a:hover {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+/* RISK OVERVIEW */
+
+.risk-overview {
+    margin-top: 25px;
+}
+
+.risk-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.risk-item {
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 10px;
+}
+
+.risk-item h3 {
+    font-size: 15px;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+.risk-item p {
+    font-size: 28px;
+    font-weight: bold;
+    color: #142b4a;
+    margin-bottom: 12px;
+}
+
+.risk-bar {
+    width: 100%;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.risk-fill {
+    height: 100%;
+    border-radius: 10px;
+}
+
+.high-fill {
+    background-color: #dc2626;
+}
+
+.medium-fill {
+    background-color: #d97706;
+}
+
+.low-fill {
+    background-color: #16a34a;
+}
+
+@media (max-width: 768px) {
+    .risk-summary {
+        grid-template-columns: 1fr;
+    }
+}
+/* TREATMENT STATUS COLORS */
+
+.treatment-pending {
+    color: #d97706;
+    font-weight: bold;
+}
+
+.treatment-in-progress {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.treatment-completed {
+    color: #16a34a;
+    font-weight: bold;
+}
+/* RISK TREATMENT SUMMARY */
+
+.treatment-overview {
+    margin-top: 25px;
+}
+
+.treatment-stats {
+    margin-top: 20px;
+}
+
+.stat-pending-treatments {
+    border-left-color: #d97706;
+}
+
+.stat-progress-treatments {
+    border-left-color: #2563eb;
+}
+
+.stat-completed-treatments {
+    border-left-color: #16a34a;
+}

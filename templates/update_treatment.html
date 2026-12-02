@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Risk Treatment</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="page-header">
+        <h1>Update Risk Treatment</h1>
+        <p>Manage the treatment progress of an identified cybersecurity risk.</p>
+    </div>
+
+    <div class="section-card">
+
+        <h2>Risk Details</h2>
+
+        <p><strong>Risk ID:</strong> {{ risk["id"] }}</p>
+        <p><strong>Asset:</strong> {{ risk["asset_name"] }}</p>
+        <p><strong>Threat Scenario:</strong> {{ risk["threat_scenario"] }}</p>
+        <p><strong>Risk Priority:</strong> {{ risk["priority"] }}</p>
+        <p><strong>Treatment Action:</strong> {{ risk["treatment_action"] or "-" }}</p>
+
+        <hr>
+
+        <h2>Treatment Progress</h2>
+
+        <form method="POST">
+
+            <label for="treatment_status">Treatment Status:</label>
+
+            <select id="treatment_status" name="treatment_status" required>
+
+                <option value="Pending"
+                    {% if risk["treatment_status"] == "Pending" %}selected{% endif %}>
+                    Pending
+                </option>
+
+                <option value="In Progress"
+                    {% if risk["treatment_status"] == "In Progress" %}selected{% endif %}>
+                    In Progress
+                </option>
+
+                <option value="Completed"
+                    {% if risk["treatment_status"] == "Completed" %}selected{% endif %}>
+                    Completed
+                </option>
+
+            </select>
+
+            <br><br>
+
+            <label for="treatment_notes">Treatment Notes:</label>
+
+            <textarea
+                id="treatment_notes"
+                name="treatment_notes"
+                placeholder="Describe the actions taken to address this cybersecurity risk."
+            >{{ risk["treatment_notes"] or "" }}</textarea>
+
+            <br><br>
+
+            <button type="submit">Save Treatment Progress</button>
+
+        </form>
+
+        <div class="action-links">
+            <a href="{{ url_for('risk_register') }}">Back to Risk Register</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
